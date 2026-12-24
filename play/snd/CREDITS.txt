@@ -1,0 +1,10 @@
+Ant Puzzle Cubes - sounds and music
+
+Every sound and the music were put together from recordings of real instruments
+(marimba, glockenspiel, harp, flute, viola and double bass pizzicato, slit drum,
+wood clicks, claves, shakers) of the sample library
+VSCO 2: Community Edition 1.1.0, by Versilian Studios LLC and Ivy Audio,
+published under Creative Commons CC0 1.0 (public domain).
+https://versilian-studios.com/vsco-community/
+
+Melody, arrangement and sound design: made for this game.

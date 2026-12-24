@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="app-version" content="1.3.2 web 2026-12-24T20:18+07:00">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<title>Ant Puzzle Cubes: Color Sort – play online</title>
+<meta name="description" content="Free ant color puzzle: tap a box, tiny ants carry away the cubes of its color and clear the picture. 4,800 levels in five modes, no download needed.">
+<!--own--><link rel="canonical" href="https://thanhpikachu-design.github.io/ant-puzzle-cubes-privacy/play/">
+<meta property="og:type" content="website"><meta property="og:title" content="Ant Puzzle Cubes: Color Sort"><meta property="og:description" content="Tiny ants, big pictures. 4,800 levels in five modes. Free, right in your browser.">
+<meta property="og:url" content="https://thanhpikachu-design.github.io/ant-puzzle-cubes-privacy/play/"><meta property="og:image" content="https://thanhpikachu-design.github.io/ant-puzzle-cubes-privacy/assets/og_banner_1200x630.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8fd6ff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ant Cubes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon/192.png"><link rel="apple-touch-icon" href="icon/180.png"><!--/own-->
+<link rel="preload" href="font/nunito_950.woff" as="font" type="font/woff" crossorigin>
+<!--own--><script>if("standalone" in navigator)document.documentElement.classList.add("ios");</script><!--/own-->
+<style>
+@font-face{font-family:Nunito;font-weight:900;src:url(font/nunito_950.woff) format('woff');font-display:block}
+@font-face{font-family:Nunito;font-weight:700;src:url(font/nunito_750.woff) format('woff');font-display:block}
+:root{--up:env(safe-area-inset-top,0px);--low:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fd6ff;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+/* iPhone, home screen: iOS paints the strip behind the clock in the colour of this element. It draws nothing itself. */
+#edge{display:none}
+.ios #edge{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:2147483647;pointer-events:none;background-color:#8fd6ff;-webkit-background-clip:text;background-clip:text}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#8fd6ff,#bfe9c8);font:900 28px Nunito,system-ui,sans-serif;color:#26305e}
+.wait body>*{visibility:hidden}
+</style>
+</head>
+<body>
+<!--own--><div id="edge" aria-hidden="true"></div><!--/own-->
+<canvas id="stage" aria-label="Ant Puzzle Cubes"></canvas><div id="load">Ant Puzzle Cubes</div>
+<script src="data.js"></script><!--own--><script src="them-man-hinh.js"></script><script>
+// Keep the game on the device: the browser's own question where there is one, step by step on iPhone and iPad. Then the offline copy.
+window.INSTALL = (() => { let ask = null; const q = new URLSearchParams(location.search); addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; }); addEventListener('appinstalled', () => { ask = null; });
+  const me = {can: () => !!ask || A2HS.apple && !A2HS.installed, open: l => { if (ask) { ask.prompt(); ask = null; } else A2HS.open({lang: l, icon: 'icon/192.png', name: 'Ant Puzzle Cubes'}); },
+    start(lang, calm) { if (q.has('sheet') || q.has('lang')) history.replaceState(history.state, '', location.pathname); if (q.get('sheet') === 'install') { const wait = setInterval(() => { if (calm()) { clearInterval(wait); A2HS.open({lang: lang(), icon: 'icon/192.png', name: 'Ant Puzzle Cubes'}); } }, 100); }   // once the words of the player's language are there
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || q.has('sw'))) { const sw = navigator.serviceWorker, old = sw.controller; sw.addEventListener('controllerchange', () => { if (old && calm()) location.reload(); }); sw.register('sw.js').catch(() => {}); if (!navigator.connection?.saveData) setTimeout(() => sw.ready.then(r => r.active?.postMessage('rest')), 15000); } }}; return me; })();
+</script><!--/own--><script src="quang-cao-thu/quang-cao-thu.js"></script><script src="portal.js"></script><script src="game.js" async></script>
+</body>
+</html>
